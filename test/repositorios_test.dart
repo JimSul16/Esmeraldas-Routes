@@ -48,6 +48,28 @@ void main() {
     expect((await repo.obtenerCategorias()).single.id, 'playa');
   });
 
+  test('subir la version actualiza lugares y conserva visitas', () async {
+    await SeedLoader(helper, leerJson: () async => json).cargarSiVacia();
+    await VisitaRepository(helper).insertar(Visita(
+      lugarId: 'a',
+      fotoPath: 'f.jpg',
+      lat: 0,
+      lng: 0,
+      precisionM: 5,
+      distanciaM: 5,
+      fecha: DateTime(2026),
+    ));
+    final v2 = json
+        .replaceFirst('{', '{"version":2,')
+        .replaceFirst('"Atacames"', '"Atacames 2"');
+    final seed2 = SeedLoader(helper, leerJson: () async => v2);
+    expect(await seed2.cargarSiVacia(), isTrue);
+    expect(await seed2.cargarSiVacia(), isFalse);
+    expect((await LugarRepository(helper).obtenerLugares()).single.nombre,
+        'Atacames 2');
+    expect(await VisitaRepository(helper).obtenerTodas(), hasLength(1));
+  });
+
   test('favoritos se alternan', () async {
     await SeedLoader(helper, leerJson: () async => json).cargarSiVacia();
     final repo = LugarRepository(helper);

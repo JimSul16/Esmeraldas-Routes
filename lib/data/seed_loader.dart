@@ -10,7 +10,11 @@ import 'db_helper.dart';
 
 /// Resultado de interpretar el JSON inicial.
 class DatosSeed {
-  const DatosSeed(this.categorias, this.lugares, this.errores);
+  const DatosSeed(this.categorias, this.lugares, this.errores,
+      {this.version = 0});
+
+  /// Version del contenido; si sube, se actualizan los lugares existentes.
+  final int version;
   final List<Categoria> categorias;
   final List<Lugar> lugares;
 
@@ -54,7 +58,8 @@ DatosSeed parsearSeed(String json) {
       errores.add('Lugar invalido: ${l is Map ? l['id'] : l} ($e)');
     }
   }
-  return DatosSeed(categorias, lugares, errores);
+  return DatosSeed(categorias, lugares, errores,
+      version: (raiz['version'] as num?)?.toInt() ?? 0);
 }
 
 /// Carga assets/data/lugares.json en la base la primera vez.
@@ -68,16 +73,26 @@ class SeedLoader {
   final DbHelper _dbHelper;
   final Future<String> Function() _leerJson;
 
-  /// Devuelve true si se cargaron datos (base vacia).
+  static const _claveVersion = 'seed_version';
+
+  /// Carga el JSON si la base esta vacia o si su version cambio.
+  /// Usa upsert: las visitas y favoritos del usuario se conservan.
+  /// Devuelve true si se escribieron datos.
   Future<bool> cargarSiVacia() async {
     final db = await _dbHelper.db;
     final total = Sqflite.firstIntValue(
           await db.rawQuery('SELECT COUNT(*) FROM lugares'),
         ) ??
         0;
-    if (total > 0) return false;
+    final filaVersion = await db.query('preferencias',
+        where: 'clave = ?', whereArgs: [_claveVersion], limit: 1);
+    final versionGuardada = filaVersion.isEmpty
+        ? -1
+        : int.tryParse(filaVersion.first['valor'] as String) ?? -1;
 
     final datos = parsearSeed(await _leerJson());
+    if (total > 0 && versionGuardada == datos.version) return false;
+
     for (final error in datos.errores) {
       debugPrint('[seed] registro omitido: $error');
     }
@@ -88,9 +103,16 @@ class SeedLoader {
             conflictAlgorithm: ConflictAlgorithm.replace);
       }
       for (final l in datos.lugares) {
+        // update + insert ignore: evita el DELETE implicito de REPLACE,
+        // que romperia las referencias de visitas y favoritos.
+        lote.update('lugares', l.aMapa(),
+            where: 'id = ?', whereArgs: [l.id]);
         lote.insert('lugares', l.aMapa(),
-            conflictAlgorithm: ConflictAlgorithm.replace);
+            conflictAlgorithm: ConflictAlgorithm.ignore);
       }
+      lote.insert(
+          'preferencias', {'clave': _claveVersion, 'valor': '${datos.version}'},
+          conflictAlgorithm: ConflictAlgorithm.replace);
       await lote.commit(noResult: true);
     });
     return true;
