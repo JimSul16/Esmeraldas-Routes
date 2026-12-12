@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
 import 'app_router.dart';
@@ -19,8 +21,9 @@ import 'state/pasaporte_provider.dart';
 import 'state/ubicacion_provider.dart';
 import 'theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('es');
   final db = DbHelper();
 
   runApp(
@@ -66,6 +69,9 @@ class EsmeraldasExplorerApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: TemaApp.claro(),
       darkTheme: TemaApp.oscuro(),
+      locale: const Locale('es'),
+      supportedLocales: const [Locale('es')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       initialRoute: Rutas.inicio,
       onGenerateRoute: Rutas.generar,
     );

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'screens/checkin_screen.dart';
 import 'screens/detalle_lugar_screen.dart';
-import 'screens/home_shell.dart';
+import 'screens/puerta_inicio.dart';
 import 'screens/lista_categoria_screen.dart';
 
 /// Argumentos de la ruta de detalle.
@@ -27,7 +27,7 @@ class Rutas {
       detalle when args is String =>
         DetalleLugarScreen(args: ArgsDetalle(args)),
       checkin when args is String => CheckinScreen(lugarId: args),
-      _ => const HomeShell(),
+      _ => const PuertaInicio(),
     };
     return MaterialPageRoute(settings: ajustes, builder: (_) => pantalla);
   }

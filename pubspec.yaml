@@ -47,6 +47,8 @@ dependencies:
   http: ^1.7.0
   intl: ^0.20.3
   url_launcher: ^6.3.3
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:

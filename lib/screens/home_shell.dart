@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../state/navegacion_provider.dart';
+import 'ajustes_screen.dart';
 import 'inicio_screen.dart';
+import 'pasaporte_screen.dart';
 
 /// Contenedor principal con NavigationBar: Inicio, Mapa, Pasaporte, Ajustes.
 class HomeShell extends StatelessWidget {
@@ -10,8 +12,8 @@ class HomeShell extends StatelessWidget {
 
   static Widget _pantalla(int indice) => switch (indice) {
         NavegacionProvider.mapa => const Center(child: Text('Mapa')),
-        NavegacionProvider.pasaporte => const Center(child: Text('Pasaporte')),
-        NavegacionProvider.ajustes => const Center(child: Text('Ajustes')),
+        NavegacionProvider.pasaporte => const PasaporteScreen(),
+        NavegacionProvider.ajustes => const AjustesScreen(),
         _ => const InicioScreen(),
       };
 
