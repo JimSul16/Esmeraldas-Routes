@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'screens/checkin_screen.dart';
 import 'screens/detalle_lugar_screen.dart';
 import 'screens/home_shell.dart';
 import 'screens/lista_categoria_screen.dart';
@@ -25,6 +26,7 @@ class Rutas {
       detalle when args is ArgsDetalle => DetalleLugarScreen(args: args),
       detalle when args is String =>
         DetalleLugarScreen(args: ArgsDetalle(args)),
+      checkin when args is String => CheckinScreen(lugarId: args),
       _ => const HomeShell(),
     };
     return MaterialPageRoute(settings: ajustes, builder: (_) => pantalla);
