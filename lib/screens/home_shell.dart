@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../state/navegacion_provider.dart';
 import 'ajustes_screen.dart';
 import 'inicio_screen.dart';
+import 'mapa_screen.dart';
 import 'pasaporte_screen.dart';
 
 /// Contenedor principal con NavigationBar: Inicio, Mapa, Pasaporte, Ajustes.
@@ -11,7 +12,7 @@ class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
   static Widget _pantalla(int indice) => switch (indice) {
-        NavegacionProvider.mapa => const Center(child: Text('Mapa')),
+        NavegacionProvider.mapa => const MapaScreen(),
         NavegacionProvider.pasaporte => const PasaporteScreen(),
         NavegacionProvider.ajustes => const AjustesScreen(),
         _ => const InicioScreen(),
