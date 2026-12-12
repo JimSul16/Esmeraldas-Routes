@@ -1,31 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../state/navegacion_provider.dart';
+import 'inicio_screen.dart';
 
 /// Contenedor principal con NavigationBar: Inicio, Mapa, Pasaporte, Ajustes.
-class HomeShell extends StatefulWidget {
+class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
-  @override
-  State<HomeShell> createState() => _HomeShellState();
-}
-
-class _HomeShellState extends State<HomeShell> {
-  int _indice = 0;
-
-  static const _titulos = ['Inicio', 'Mapa', 'Pasaporte', 'Ajustes'];
+  static Widget _pantalla(int indice) => switch (indice) {
+        NavegacionProvider.mapa => const Center(child: Text('Mapa')),
+        NavegacionProvider.pasaporte => const Center(child: Text('Pasaporte')),
+        NavegacionProvider.ajustes => const Center(child: Text('Ajustes')),
+        _ => const InicioScreen(),
+      };
 
   @override
   Widget build(BuildContext context) {
+    final nav = context.watch<NavegacionProvider>();
     return Scaffold(
       body: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
-        child: Center(
-          key: ValueKey(_indice),
-          child: Text(_titulos[_indice]),
+        switchInCurve: Curves.easeOut,
+        child: KeyedSubtree(
+          key: ValueKey(nav.indice),
+          child: _pantalla(nav.indice),
         ),
       ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _indice,
-        onDestinationSelected: (i) => setState(() => _indice = i),
+        selectedIndex: nav.indice,
+        onDestinationSelected: nav.irA,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.explore_outlined),

@@ -1,10 +1,59 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'app_router.dart';
+import 'data/db_helper.dart';
+import 'data/lugar_repository.dart';
+import 'data/preferencias_repository.dart';
+import 'data/seed_loader.dart';
+import 'data/visita_repository.dart';
+import 'services/camara_service.dart';
+import 'services/clima_service.dart';
+import 'services/rutas_externas_service.dart';
+import 'services/ubicacion_service.dart';
+import 'state/ajustes_provider.dart';
+import 'state/clima_provider.dart';
+import 'state/lugares_provider.dart';
+import 'state/navegacion_provider.dart';
+import 'state/pasaporte_provider.dart';
+import 'state/ubicacion_provider.dart';
 import 'theme.dart';
 
 void main() {
-  runApp(const EsmeraldasExplorerApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  final db = DbHelper();
+
+  runApp(
+    MultiProvider(
+      providers: [
+        Provider(create: (_) => CamaraService()),
+        Provider(create: (_) => RutasExternasService()),
+        ChangeNotifierProvider(create: (_) => NavegacionProvider()),
+        ChangeNotifierProvider(
+          create: (_) =>
+              AjustesProvider(PreferenciasRepository(db))..cargar(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              LugaresProvider(LugarRepository(db), SeedLoader(db))..cargar(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => PasaporteProvider(VisitaRepository(db))..cargar(),
+        ),
+        ChangeNotifierProvider(create: (_) => ClimaProvider(ClimaService())),
+        ChangeNotifierProxyProvider2<AjustesProvider, LugaresProvider,
+            UbicacionProvider>(
+          create: (_) => UbicacionProvider(UbicacionService()),
+          update: (_, ajustes, lugares, ubicacion) => ubicacion!
+            ..configurarDemo(
+              activo: ajustes.modoDemo,
+              lugar: lugares.porId(ajustes.demoLugarId),
+            ),
+        ),
+      ],
+      child: const EsmeraldasExplorerApp(),
+    ),
+  );
 }
 
 class EsmeraldasExplorerApp extends StatelessWidget {
