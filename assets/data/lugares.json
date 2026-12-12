@@ -1,0 +1,81 @@
+{
+  "categorias": [
+    {
+      "id": "playa",
+      "nombre": "Playas",
+      "icono": "beach_access",
+      "color": 4279147175
+    },
+    {
+      "id": "naturaleza",
+      "nombre": "Naturaleza",
+      "icono": "forest",
+      "color": 4281236827
+    },
+    {
+      "id": "historia",
+      "nombre": "Historia y cultura",
+      "icono": "museum",
+      "color": 4287519275
+    },
+    {
+      "id": "hotel",
+      "nombre": "Hoteles",
+      "icono": "hotel",
+      "color": 4284178375
+    },
+    {
+      "id": "gastronomia",
+      "nombre": "Gastronomía",
+      "icono": "restaurant",
+      "color": 4294933081
+    }
+  ],
+  "lugares": [
+    {
+      "id": "playa-atacames",
+      "nombre": "Playa de Atacames",
+      "categoria_id": "playa",
+      "canton": "Atacames",
+      "descripcion": "Una de las playas más visitadas de la costa ecuatoriana, con malecón, cocteles de mariscos y vida nocturna. VERIFICAR/REDACTAR.",
+      "historia": "Pueblo pesquero que se convirtió en balneario a partir de la segunda mitad del siglo XX. VERIFICAR/REDACTAR.",
+      "lat": 0.87,
+      "lng": -79.846,
+      "imagen_asset": "assets/images/lugares/playa-atacames.jpg",
+      "credito_imagen": "VERIFICAR: autor, licencia y fuente",
+      "horario": null,
+      "precio_ref": null,
+      "_verificar": "coordenadas aproximadas"
+    },
+    {
+      "id": "playa-mompiche",
+      "nombre": "Playa de Mompiche",
+      "categoria_id": "playa",
+      "canton": "Muisne",
+      "descripcion": "Playa conocida por su ola para surf y su ambiente tranquilo. VERIFICAR/REDACTAR.",
+      "historia": "Pequeño pueblo de pescadores del cantón Muisne. VERIFICAR/REDACTAR.",
+      "lat": 0.506,
+      "lng": -80.023,
+      "imagen_asset": "assets/images/lugares/playa-mompiche.jpg",
+      "credito_imagen": "VERIFICAR: autor, licencia y fuente",
+      "horario": null,
+      "precio_ref": null,
+      "_verificar": "coordenadas aproximadas"
+    },
+    {
+      "id": "museo-esmeraldas",
+      "nombre": "Museo y Centro Cultural de Esmeraldas",
+      "categoria_id": "historia",
+      "canton": "Esmeraldas",
+      "descripcion": "Espacio cultural con piezas arqueológicas de la provincia, incluida la cultura La Tolita. VERIFICAR/REDACTAR.",
+      "historia": "VERIFICAR/REDACTAR.",
+      "lat": 0.959,
+      "lng": -79.654,
+      "imagen_asset": "assets/images/lugares/museo-esmeraldas.jpg",
+      "credito_imagen": "VERIFICAR: autor, licencia y fuente",
+      "horario": "VERIFICAR",
+      "precio_ref": "VERIFICAR",
+      "_verificar": "coordenadas aproximadas"
+    }
+  ]
+}
