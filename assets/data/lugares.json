@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "categorias": [
     {
       "id": "playa",
@@ -43,7 +43,7 @@
       "lat": 0.987,
       "lng": -79.656,
       "imagen_asset": "assets/images/lugares/playa-las-palmas.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -58,7 +58,7 @@
       "lat": 0.87,
       "lng": -79.846,
       "imagen_asset": "assets/images/lugares/playa-atacames.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -73,7 +73,7 @@
       "lat": 0.864,
       "lng": -79.882,
       "imagen_asset": "assets/images/lugares/playa-sua.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -88,7 +88,7 @@
       "lat": 0.856,
       "lng": -79.934,
       "imagen_asset": "assets/images/lugares/playa-same.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -103,7 +103,7 @@
       "lat": 0.89,
       "lng": -79.805,
       "imagen_asset": "assets/images/lugares/playa-tonsupa.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -118,7 +118,7 @@
       "lat": 0.506,
       "lng": -80.023,
       "imagen_asset": "assets/images/lugares/playa-mompiche.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -133,7 +133,7 @@
       "lat": 0.607,
       "lng": -80.03,
       "imagen_asset": "assets/images/lugares/playa-muisne.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis (cruce en canoa con costo)",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -148,7 +148,7 @@
       "lat": 1.287,
       "lng": -78.835,
       "imagen_asset": "assets/images/lugares/reserva-cayapas-mataje.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Recorridos en lancha durante el día",
       "precio_ref": "Consultar con operadores locales",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -163,7 +163,7 @@
       "lat": 0.959,
       "lng": -79.654,
       "imagen_asset": "assets/images/lugares/museo-esmeraldas.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Consultar horario",
       "precio_ref": "Consultar",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -178,7 +178,7 @@
       "lat": 1.217,
       "lng": -79.03,
       "imagen_asset": "assets/images/lugares/sitio-la-tolita.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso en lancha",
       "precio_ref": "Consultar",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -193,7 +193,7 @@
       "lat": 0.96,
       "lng": -79.653,
       "imagen_asset": "assets/images/lugares/marimba-esmeraldena.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Presentaciones en fechas festivas",
       "precio_ref": null,
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -208,7 +208,7 @@
       "lat": 0.988,
       "lng": -79.655,
       "imagen_asset": "assets/images/lugares/encocado-las-palmas.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": null,
       "precio_ref": "Plato desde aprox. USD 6 (VERIFICAR)",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -223,7 +223,7 @@
       "lat": 0.871,
       "lng": -79.845,
       "imagen_asset": "assets/images/lugares/tapao-atacames.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": null,
       "precio_ref": null,
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
@@ -238,7 +238,7 @@
       "lat": 0.957,
       "lng": -79.656,
       "imagen_asset": "assets/images/lugares/cocada-esmeraldas.jpg",
-      "credito_imagen": "Pendiente: ilustración referencial generada con IA (Google Antigravity)",
+      "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": null,
       "precio_ref": "Desde USD 0,50 (VERIFICAR)",
       "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"

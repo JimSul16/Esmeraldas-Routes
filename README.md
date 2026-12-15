@@ -115,7 +115,7 @@ Pruebas funcionales planificadas (pendiente de ejecutar en dispositivo físico):
 | Estructurar la app según el documento de contexto (Claude Code) | Arquitectura por capas, providers y reglas en Dart puro | Aceptada | `flutter analyze` sin problemas y tests en verde |
 | Agregar google_fonts | La última versión (9.0) no compilaba con Flutter 3.47 por usar `material_ui` | Modificada: se fijó la 8.2.1 | Análisis estático limpio |
 | Datos de lugares (coordenadas, hoteles) | La IA no tiene datos verificados de hoteles ni coordenadas exactas | Descartada para hoteles; coordenadas aproximadas marcadas para verificar | Pendiente: revisión en Google Maps |
-| Imágenes de lugares (Antigravity) | Pendiente | | |
+| Imágenes de lugares (Antigravity) | 14 ilustraciones editoriales 3:2 (1200x800 px, <200 KB); son ilustraciones referenciales, no fotografías reales de los sitios | Aceptada como ilustraciones referenciales con crédito explícito en `lugares.json` (v2) | Rutas, dimensiones, peso (<200 KB) y `flutter test` en verde; pendiente validación visual en dispositivo (Inicio, Detalle y Mapa) |
 
 ## Créditos
 
