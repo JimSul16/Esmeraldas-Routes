@@ -102,7 +102,8 @@ class _CheckinScreenState extends State<CheckinScreen> {
     final lugar = context.read<LugaresProvider>().porId(widget.lugarId);
     if (lugar == null) return;
     setState(() => _paso = _Paso.verificando);
-    final lectura = await context.read<UbicacionProvider>().actualizar();
+    final lectura =
+        await context.read<UbicacionProvider>().actualizar(precisa: true);
     if (!mounted) return;
     if (!lectura.disponible) {
       setState(() {

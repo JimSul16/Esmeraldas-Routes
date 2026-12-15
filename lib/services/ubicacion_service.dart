@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../logic/geo_utils.dart';
@@ -89,7 +90,15 @@ class UbicacionService {
   }
 
   /// Obtiene la posicion actual o el motivo por el que no se pudo.
-  Future<LecturaUbicacion> obtener({bool pedirPermiso = true}) async {
+  ///
+  /// [precisa] usa el proveedor fusionado de Google (mas exacto, pero puede
+  /// mostrar el aviso de "Precision de ubicacion"); se reserva para el
+  /// check-in. Las lecturas automaticas usan el GPS de Android directamente
+  /// para no repetir ese aviso.
+  Future<LecturaUbicacion> obtener({
+    bool pedirPermiso = true,
+    bool precisa = false,
+  }) async {
     final demo = _destinoDemo;
     if (demo != null) {
       return LecturaUbicacion.ok(
@@ -110,10 +119,7 @@ class UbicacionService {
       Position posicion;
       try {
         posicion = await Geolocator.getCurrentPosition(
-          locationSettings: const LocationSettings(
-            accuracy: LocationAccuracy.high,
-            timeLimit: Duration(seconds: 20),
-          ),
+          locationSettings: _ajustes(precisa),
         );
       } on TimeoutException {
         final ultima = await Geolocator.getLastKnownPosition();
@@ -139,6 +145,21 @@ class UbicacionService {
         mensaje: 'No se pudo leer la ubicación ($e)',
       );
     }
+  }
+
+  LocationSettings _ajustes(bool precisa) {
+    const limite = Duration(seconds: 20);
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return AndroidSettings(
+        accuracy: LocationAccuracy.high,
+        timeLimit: limite,
+        forceLocationManager: !precisa,
+      );
+    }
+    return const LocationSettings(
+      accuracy: LocationAccuracy.high,
+      timeLimit: limite,
+    );
   }
 
   Future<bool> abrirAjustesApp() => Geolocator.openAppSettings();

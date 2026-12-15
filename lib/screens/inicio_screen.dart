@@ -26,11 +26,25 @@ class InicioScreen extends StatefulWidget {
   State<InicioScreen> createState() => _InicioScreenState();
 }
 
-class _InicioScreenState extends State<InicioScreen> {
+class _InicioScreenState extends State<InicioScreen>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _refrescarEntorno());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Al volver de Ajustes (p. ej. tras activar el GPS) se refresca la ubicacion.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState estado) {
+    if (estado == AppLifecycleState.resumed && mounted) _refrescarEntorno();
   }
 
   Future<void> _refrescarEntorno() async {
@@ -96,9 +110,26 @@ class _Contenido extends StatelessWidget {
       clima: clima.climaPlaya,
     );
 
-    final destacados = [...lugares.lugares]
-      ..sort((a, b) => (pasaporte.tieneSello(a.id) ? 1 : 0)
-          .compareTo(pasaporte.tieneSello(b.id) ? 1 : 0));
+    // Destacados: primero sin sello, luego por orden de categoria
+    // (playas, naturaleza, historia...) y nombre.
+    final ordenCategoria = {
+      for (final (i, c) in lugares.categorias.indexed) c.id: i,
+    };
+    final destacados = [...lugares.lugares]..sort((a, b) {
+        final s = (pasaporte.tieneSello(a.id) ? 1 : 0)
+            .compareTo(pasaporte.tieneSello(b.id) ? 1 : 0);
+        if (s != 0) return s;
+        final c = (ordenCategoria[a.categoriaId] ?? 99)
+            .compareTo(ordenCategoria[b.categoriaId] ?? 99);
+        return c != 0 ? c : a.nombre.compareTo(b.nombre);
+      });
+    // Uno por categoria para que el carrusel sea variado.
+    final vistos = <String>{};
+    final variados = <Lugar>{
+      for (final l in destacados)
+        if (vistos.add(l.categoriaId)) l,
+      ...destacados,
+    }.toList();
 
     final cercanos = ubicacion.posicion == null
         ? <Lugar>[]
@@ -134,7 +165,7 @@ class _Contenido extends StatelessWidget {
           ),
           SliverToBoxAdapter(child: _Seccion('Destacados')),
           SliverToBoxAdapter(
-            child: _Carrusel(lugares: destacados.take(6).toList()),
+            child: _Carrusel(lugares: variados.take(6).toList()),
           ),
           SliverToBoxAdapter(child: _Seccion('Categorías')),
           SliverToBoxAdapter(

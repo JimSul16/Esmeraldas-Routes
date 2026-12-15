@@ -30,10 +30,14 @@ class UbicacionProvider extends ChangeNotifier {
     Future.microtask(() => actualizar(pedirPermiso: false));
   }
 
-  Future<LecturaUbicacion> actualizar({bool pedirPermiso = true}) async {
+  Future<LecturaUbicacion> actualizar({
+    bool pedirPermiso = true,
+    bool precisa = false,
+  }) async {
     cargando = true;
     notifyListeners();
-    final nueva = await servicio.obtener(pedirPermiso: pedirPermiso);
+    final nueva =
+        await servicio.obtener(pedirPermiso: pedirPermiso, precisa: precisa);
     lectura = nueva;
     cargando = false;
     notifyListeners();
