@@ -64,6 +64,10 @@ Carga (esqueletos), vacío, error de BD o JSON con reintento, permiso de ubicaci
 
 Las fotos, visitas y ubicaciones se guardan solo en el dispositivo. Para el clima se envían coordenadas redondeadas a 2 decimales (unos 1 km) a Open-Meteo. No hay cuentas ni credenciales.
 
+## Instalación
+
+Descarga `esmeraldas-explorer-v1.0.0.apk` desde [Releases](https://github.com/JimSul16/Esmeraldas-Routes/releases) e instálala en Android (permite "instalar apps de origen desconocido" si el teléfono lo pide).
+
 ## Cómo ejecutar
 
 ```powershell
@@ -84,15 +88,15 @@ Para presentar la app lejos de Esmeraldas: Ajustes > Modo demo, y elegir un luga
 
 Tests unitarios (`flutter test`): haversine, verificador (aprobado, muy lejos, precisión insuficiente, límite de 300 m), niveles (límites 2/3 y 7/8), recomendador (excluye sellados, prioriza favoritas, sin ubicación, clima), validación del JSON, repositorios con SQLite en memoria y versionado del seed.
 
-Pruebas funcionales planificadas (pendiente de ejecutar en dispositivo físico):
+Pruebas funcionales (emulador Android API 37, 15/12/2026; falta repetirlas en dispositivo físico):
 
 | # | Tipo | Entrada | Esperado | Resultado |
 |---|---|---|---|---|
-| 1 | Normal | Abrir lugar desde Inicio | Detalle con imagen, historia y distancia | |
-| 2 | Normal | Check-in a menos de 300 m (modo demo) | Sello guardado, foto en galería, nivel actualizado | |
-| 3 | Normal | Después de sellar un lugar | "Tu siguiente parada" cambia y excluye el sellado | |
-| 4 | Error | Check-in a más de 300 m (real, desde Quito) | Rechazo con distancia en km | |
-| 5 | Error | Permiso de ubicación denegado | Tarjeta explicativa y botón a ajustes, sin crash | |
+| 1 | Normal | Abrir lugar desde Inicio | Detalle con imagen, historia y distancia | OK en emulador |
+| 2 | Normal | Check-in a menos de 300 m (modo demo) | Sello guardado, foto en galería, nivel actualizado | OK en emulador (Playa Las Palmas, 50 m) |
+| 3 | Normal | Después de sellar un lugar | "Tu siguiente parada" cambia y excluye el sellado | OK en emulador |
+| 4 | Error | Check-in a más de 300 m (real, desde Quito) | Rechazo con distancia en km | Rechazo verificado en emulador a 3,3 km; pendiente con GPS real desde Quito |
+| 5 | Error | Permiso de ubicación denegado | Tarjeta explicativa y botón a ajustes, sin crash | Estado "Ubicación apagada" verificado en emulador; pendiente denegar permiso en teléfono |
 
 ## Decisiones técnicas
 

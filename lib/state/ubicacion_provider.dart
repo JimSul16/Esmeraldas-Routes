@@ -14,6 +14,11 @@ class UbicacionProvider extends ChangeNotifier {
   bool cargando = false;
   String? _demoId;
 
+  /// Numero de la ultima solicitud; las respuestas de solicitudes anteriores
+  /// se descartan (p. ej. una lectura GPS lenta que llega despues de activar
+  /// el modo demo).
+  int _solicitud = 0;
+
   Coordenada? get posicion => lectura?.disponible == true
       ? lectura!.coordenada
       : null;
@@ -34,10 +39,12 @@ class UbicacionProvider extends ChangeNotifier {
     bool pedirPermiso = true,
     bool precisa = false,
   }) async {
+    final id = ++_solicitud;
     cargando = true;
     notifyListeners();
     final nueva =
         await servicio.obtener(pedirPermiso: pedirPermiso, precisa: precisa);
+    if (id != _solicitud) return nueva;
     lectura = nueva;
     cargando = false;
     notifyListeners();
