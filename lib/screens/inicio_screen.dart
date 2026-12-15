@@ -101,6 +101,12 @@ class _Contenido extends StatelessWidget {
     final ajustes = context.watch<AjustesProvider>();
     final clima = context.watch<ClimaProvider>();
     final texto = Theme.of(context).textTheme;
+    if (ubicacion.posicion != null) {
+      final pos = ubicacion.posicion;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) context.read<ClimaProvider>().cargar(pos);
+      });
+    }
 
     final recomendaciones = recomendar(
       lugares: lugares.lugares,

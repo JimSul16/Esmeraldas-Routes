@@ -17,19 +17,28 @@ class ClimaProvider extends ChangeNotifier {
   EstadoCarga estado = EstadoCarga.inicial;
   ClimaActual? clima;
   DateTime? _ultimaConsulta;
+  Coordenada? _ultimaPosicion;
 
   ClimaPlaya get climaPlaya => clima?.climaPlaya ?? ClimaPlaya.desconocido;
 
   Future<void> cargar(Coordenada? posicion, {bool forzar = false}) async {
+    final destino = posicion ?? centroEsmeraldas;
     final reciente = _ultimaConsulta != null &&
         DateTime.now().difference(_ultimaConsulta!) <
             const Duration(minutes: 30);
-    if (estado == EstadoCarga.cargando || (reciente && !forzar)) return;
+    // Si el usuario (o el modo demo) se movio mas de 10 km, se vuelve a consultar.
+    final semejante = _ultimaPosicion != null &&
+        distanciaMetros(_ultimaPosicion!, destino) < 10000;
+    if (estado == EstadoCarga.cargando ||
+        (reciente && semejante && !forzar)) {
+      return;
+    }
     estado = EstadoCarga.cargando;
     notifyListeners();
     try {
-      clima = await _servicio.obtener(posicion ?? centroEsmeraldas);
+      clima = await _servicio.obtener(destino);
       _ultimaConsulta = DateTime.now();
+      _ultimaPosicion = destino;
       estado = EstadoCarga.listo;
     } catch (e) {
       debugPrint('Clima no disponible: $e');
