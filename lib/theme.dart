@@ -61,7 +61,12 @@ class TemaApp {
         elevation: 0,
         scrolledUnderElevation: 1,
         centerTitle: false,
-        titleTextStyle: texto.titleLarge?.copyWith(color: esquema.onSurface),
+        // ThemeData.textTheme aun no trae tamanos (se agregan en Theme.of),
+        // por eso el tamano del titulo se fija aqui.
+        titleTextStyle: texto.titleLarge?.copyWith(
+          color: esquema.onSurface,
+          fontSize: 22,
+        ),
       ),
       cardTheme: CardThemeData(
         shape: forma,

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "categorias": [
     {
       "id": "playa",
@@ -40,13 +40,13 @@
       "canton": "Esmeraldas",
       "descripcion": "La playa urbana de la ciudad de Esmeraldas, con malecón, canchas, quioscos de comida típica y ambiente familiar los fines de semana.",
       "historia": "Ha sido por décadas el punto de encuentro de los esmeraldeños para el baño de mar, la música y la gastronomía del Pacífico.",
-      "lat": 0.987,
-      "lng": -79.656,
+      "lat": 0.98901,
+      "lng": -79.66391,
       "imagen_asset": "assets/images/lugares/playa-las-palmas.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Balneario Las Palmas (playa)); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "playa-atacames",
@@ -55,13 +55,13 @@
       "canton": "Atacames",
       "descripcion": "Una de las playas más visitadas del Ecuador: arena amplia, malecón con cocteles y encocados, y vida nocturna junto al mar.",
       "historia": "Antiguo pueblo pesquero que se convirtió en balneario a partir de la segunda mitad del siglo XX. Entre julio y septiembre se pueden avistar ballenas jorobadas frente a sus costas.",
-      "lat": 0.87,
-      "lng": -79.846,
+      "lat": 0.87359,
+      "lng": -79.84798,
       "imagen_asset": "assets/images/lugares/playa-atacames.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Avenida Malecón 21 de Noviembre, Atacames); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "playa-sua",
@@ -70,13 +70,13 @@
       "canton": "Atacames",
       "descripcion": "Pequeña bahía de aguas tranquilas rodeada de colinas verdes, con lanchas de pescadores y un ambiente más calmado que Atacames.",
       "historia": "Comunidad pesquera tradicional; desde su bahía salen paseos en lancha para avistar ballenas jorobadas en temporada.",
-      "lat": 0.864,
-      "lng": -79.882,
+      "lat": 0.86508,
+      "lng": -79.87632,
       "imagen_asset": "assets/images/lugares/playa-sua.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Playa de Súa (playa)); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "playa-same",
@@ -85,13 +85,13 @@
       "canton": "Atacames",
       "descripcion": "Playa extensa de arena gris clara bordeada de palmeras, ideal para caminar y descansar lejos del bullicio.",
       "historia": null,
-      "lat": 0.856,
-      "lng": -79.934,
+      "lat": 0.84834,
+      "lng": -79.92289,
       "imagen_asset": "assets/images/lugares/playa-same.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: poblado de Same (centro, no la playa exacta)); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "playa-tonsupa",
@@ -100,13 +100,13 @@
       "canton": "Atacames",
       "descripcion": "Playa amplia junto a Atacames, conocida por sus edificios de departamentos frente al mar y su oleaje suave.",
       "historia": null,
-      "lat": 0.89,
-      "lng": -79.805,
+      "lat": 0.89138,
+      "lng": -79.81126,
       "imagen_asset": "assets/images/lugares/playa-tonsupa.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Tonsupa (centro administrativo, no la playa exacta)); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "playa-mompiche",
@@ -115,13 +115,13 @@
       "canton": "Muisne",
       "descripcion": "Pueblo tranquilo famoso por su ola izquierda para surf, sus atardeceres y la cercanía a la isla Portete.",
       "historia": "Pequeña comunidad de pescadores que en las últimas décadas se volvió destino de surfistas nacionales y extranjeros.",
-      "lat": 0.506,
-      "lng": -80.023,
+      "lat": 0.50722,
+      "lng": -80.0215,
       "imagen_asset": "assets/images/lugares/playa-mompiche.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: poblado de Mompiche); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "playa-muisne",
@@ -130,13 +130,13 @@
       "canton": "Muisne",
       "descripcion": "Isla a la que se llega cruzando el estero en canoa; su playa larga y poco concurrida está rodeada de manglares.",
       "historia": "Muisne es cabecera del cantón del mismo nombre; su vida gira alrededor de la pesca y de los manglares del estuario.",
-      "lat": 0.607,
-      "lng": -80.03,
+      "lat": 0.61042,
+      "lng": -80.01859,
       "imagen_asset": "assets/images/lugares/playa-muisne.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso libre todo el día",
       "precio_ref": "Gratis (cruce en canoa con costo)",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Muisne (centro de la isla, no la playa exacta)); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "reserva-cayapas-mataje",
@@ -145,13 +145,13 @@
       "canton": "San Lorenzo",
       "descripcion": "Área protegida del norte de la provincia con algunos de los manglares más altos del mundo. Se recorre en lancha desde el muelle de San Lorenzo.",
       "historia": "Fue declarada área protegida en la década de 1990 para conservar los manglares frente a la expansión camaronera. Comunidades afroecuatorianas viven de la recolección de conchas y cangrejos.",
-      "lat": 1.287,
-      "lng": -78.835,
+      "lat": 1.29043,
+      "lng": -78.83341,
       "imagen_asset": "assets/images/lugares/reserva-cayapas-mataje.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Recorridos en lancha durante el día",
       "precio_ref": "Consultar con operadores locales",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: el muelle, San Lorenzo (punto de acceso)); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "museo-esmeraldas",
@@ -160,13 +160,13 @@
       "canton": "Esmeraldas",
       "descripcion": "Espacio cultural con piezas arqueológicas de la provincia, entre ellas cerámica y orfebrería de la cultura La Tolita.",
       "historia": "Esmeraldas guarda la memoria de Alonso de Illescas, líder africano que en el siglo XVI, tras el naufragio de un barco esclavista, encabezó comunidades libres en la costa norte.",
-      "lat": 0.959,
-      "lng": -79.654,
+      "lat": 0.96542,
+      "lng": -79.65189,
       "imagen_asset": "assets/images/lugares/museo-esmeraldas.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Consultar horario",
       "precio_ref": "Consultar",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Museo Regional de Arqueología, Av. Bolívar; confirmar si es el mismo museo); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "sitio-la-tolita",
@@ -175,13 +175,13 @@
       "canton": "Eloy Alfaro",
       "descripcion": "Isla del delta del río Santiago donde floreció la cultura La Tolita, famosa por su orfebrería en oro y platino.",
       "historia": "La cultura La Tolita (aprox. 600 a. C. - 400 d. C.) fue de las primeras en América en trabajar el platino. El Sol de Oro, emblema del Banco Central del Ecuador, proviene de esta cultura.",
-      "lat": 1.217,
-      "lng": -79.03,
+      "lat": 1.19553,
+      "lng": -79.00316,
       "imagen_asset": "assets/images/lugares/sitio-la-tolita.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Acceso en lancha",
       "precio_ref": "Consultar",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: caserío La Tolita, Valdez, Eloy Alfaro); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "marimba-esmeraldena",
@@ -190,13 +190,13 @@
       "canton": "Esmeraldas",
       "descripcion": "La música de marimba, los cantos y bailes tradicionales afroesmeraldeños. Busca presentaciones en el centro de la ciudad y en las fiestas locales.",
       "historia": "En 2015 la UNESCO reconoció la música de marimba, cantos y bailes tradicionales del Pacífico Sur colombiano y de la provincia de Esmeraldas como Patrimonio Cultural Inmaterial de la Humanidad.",
-      "lat": 0.96,
-      "lng": -79.653,
+      "lat": 0.96679,
+      "lng": -79.6524,
       "imagen_asset": "assets/images/lugares/marimba-esmeraldena.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": "Presentaciones en fechas festivas",
       "precio_ref": null,
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Parque Central 20 de Marzo (punto elegido para el sello)); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "encocado-las-palmas",
@@ -205,13 +205,13 @@
       "canton": "Esmeraldas",
       "descripcion": "Pescado o camarón cocinado en salsa de leche de coco con refrito y chillangua, servido con arroz y patacones. Pruébalo en los quioscos del malecón de Las Palmas.",
       "historia": null,
-      "lat": 0.988,
-      "lng": -79.655,
+      "lat": 0.99025,
+      "lng": -79.65876,
       "imagen_asset": "assets/images/lugares/encocado-las-palmas.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": null,
       "precio_ref": "Plato desde aprox. USD 6 (VERIFICAR)",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Malecón Las Palmas (zona comercial)); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "tapao-atacames",
@@ -220,13 +220,13 @@
       "canton": "Atacames",
       "descripcion": "Pescado cocido al vapor con verde, tapado con hojas de plátano para conservar su sabor. Un clásico de las cocinas costeras de Atacames.",
       "historia": null,
-      "lat": 0.871,
-      "lng": -79.845,
+      "lat": 0.87359,
+      "lng": -79.84798,
       "imagen_asset": "assets/images/lugares/tapao-atacames.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": null,
       "precio_ref": null,
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Malecón de Atacames); confirmar en Google Maps o en sitio. Textos por revisar."
     },
     {
       "id": "cocada-esmeraldas",
@@ -235,13 +235,13 @@
       "canton": "Esmeraldas",
       "descripcion": "Dulce tradicional de coco rallado y panela, que se vende en mercados y en las calles del centro de Esmeraldas.",
       "historia": null,
-      "lat": 0.957,
-      "lng": -79.656,
+      "lat": 0.96679,
+      "lng": -79.6524,
       "imagen_asset": "assets/images/lugares/cocada-esmeraldas.jpg",
       "credito_imagen": "Ilustración referencial generada con IA (Google Antigravity)",
       "horario": null,
       "precio_ref": "Desde USD 0,50 (VERIFICAR)",
-      "_verificar": "coordenadas aproximadas a nivel de poblado; textos por revisar"
+      "_verificar": "Coordenadas de OpenStreetMap/Nominatim (OSM: Parque Central 20 de Marzo (centro de la ciudad)); confirmar en Google Maps o en sitio. Textos por revisar."
     }
   ]
 }

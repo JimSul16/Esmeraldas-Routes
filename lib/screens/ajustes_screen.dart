@@ -58,7 +58,10 @@ class AjustesScreen extends StatelessWidget {
             onChanged: lugares.lugares.isEmpty
                 ? null
                 : (v) => ajustes.cambiarModoDemo(v,
-                    lugarPorDefecto: lugares.lugares.first.id),
+                    lugarPorDefecto: lugares.lugares
+                        .firstWhere((l) => l.categoriaId == 'playa',
+                            orElse: () => lugares.lugares.first)
+                        .id),
           ),
           AnimatedSize(
             duration: const Duration(milliseconds: 250),

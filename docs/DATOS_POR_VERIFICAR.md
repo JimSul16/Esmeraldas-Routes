@@ -6,27 +6,29 @@ además un campo `_verificar` (la app lo ignora); bórralo cuando confirmes el l
 
 Cuando corrijas algo en `assets/data/lugares.json`, sube en 1 el campo `version` de la raíz.
 
-## Coordenadas (aproximadas a nivel de poblado)
+## Coordenadas (tomadas de OpenStreetMap)
 
-El check-in exige estar a 300 m o menos, así que un error de coordenadas impide sellar.
-Ubica el punto de acceso real (malecón, muelle, entrada del museo) y copia lat/lng con 4 decimales.
+Las coordenadas se obtuvieron de OpenStreetMap (Nominatim) el 15/12/2026, después de ver en el
+mapa de la app que las aproximadas anteriores quedaban desplazadas (por ejemplo, Playa Las Palmas
+caía en el puerto). El check-in exige estar a 300 m o menos, así que conviene confirmar en Google
+Maps los puntos marcados como "centro" o "poblado", que pueden quedar lejos de la arena.
 
-| id | Lugar | lat | lng | Qué revisar |
+| id | Lugar | lat | lng | Fuente / qué revisar |
 |---|---|---|---|---|
-| playa-las-palmas | Playa Las Palmas | 0.987 | -79.656 | Punto central de la playa |
-| playa-atacames | Playa de Atacames | 0.87 | -79.846 | Punto central de la playa |
-| playa-sua | Playa de Súa | 0.864 | -79.882 | Punto central de la playa |
-| playa-same | Playa de Same | 0.856 | -79.934 | Punto central de la playa |
-| playa-tonsupa | Playa de Tonsupa | 0.89 | -79.805 | Punto central de la playa |
-| playa-mompiche | Playa de Mompiche | 0.506 | -80.023 | Punto central de la playa |
-| playa-muisne | Playa de Muisne | 0.607 | -80.03 | Lado de la playa (no el muelle del estero). |
-| reserva-cayapas-mataje | Reserva Ecológica Manglares Cayapas-Mataje | 1.287 | -78.835 | Punto = muelle de San Lorenzo (acceso en lancha). Confirmar. |
-| museo-esmeraldas | Museo y Centro Cultural de Esmeraldas | 0.959 | -79.654 | Dirección exacta y horario del museo. |
-| sitio-la-tolita | Sitio arqueológico La Tolita | 1.217 | -79.03 | Ubicación del sitio en la isla; confianza baja. |
-| marimba-esmeraldena | Marimba esmeraldeña | 0.96 | -79.653 | Elegir un punto real (casa de la cultura, escuela de marimba o plaza) o dejarla solo informativa. |
-| encocado-las-palmas | Encocado de pescado | 0.988 | -79.655 | Punto en el malecón de Las Palmas. |
-| tapao-atacames | Tapao | 0.871 | -79.845 | Punto en el malecón de Atacames. |
-| cocada-esmeraldas | Cocada esmeraldeña | 0.957 | -79.656 | Mercado o calle donde se vende; confianza baja. |
+| playa-las-palmas | Playa Las Palmas | 0.98901 | -79.66391 | OSM: Balneario Las Palmas (playa) |
+| playa-atacames | Playa de Atacames | 0.87359 | -79.84798 | OSM: Avenida Malecón 21 de Noviembre, Atacames |
+| playa-sua | Playa de Súa | 0.86508 | -79.87632 | OSM: Playa de Súa (playa) |
+| playa-same | Playa de Same | 0.84834 | -79.92289 | OSM: poblado de Same (centro, no la playa exacta) |
+| playa-tonsupa | Playa de Tonsupa | 0.89138 | -79.81126 | OSM: Tonsupa (centro administrativo, no la playa exacta) |
+| playa-mompiche | Playa de Mompiche | 0.50722 | -80.0215 | OSM: poblado de Mompiche |
+| playa-muisne | Playa de Muisne | 0.61042 | -80.01859 | OSM: Muisne (centro de la isla, no la playa exacta) |
+| reserva-cayapas-mataje | Reserva Ecológica Manglares Cayapas-Mataje | 1.29043 | -78.83341 | OSM: el muelle, San Lorenzo (punto de acceso) |
+| museo-esmeraldas | Museo y Centro Cultural de Esmeraldas | 0.96542 | -79.65189 | OSM: Museo Regional de Arqueología, Av. Bolívar; confirmar si es el mismo museo |
+| sitio-la-tolita | Sitio arqueológico La Tolita | 1.19553 | -79.00316 | OSM: caserío La Tolita, Valdez, Eloy Alfaro |
+| marimba-esmeraldena | Marimba esmeraldeña | 0.96679 | -79.6524 | OSM: Parque Central 20 de Marzo (punto elegido para el sello) |
+| encocado-las-palmas | Encocado de pescado | 0.99025 | -79.65876 | OSM: Malecón Las Palmas (zona comercial) |
+| tapao-atacames | Tapao | 0.87359 | -79.84798 | OSM: Malecón de Atacames |
+| cocada-esmeraldas | Cocada esmeraldeña | 0.96679 | -79.6524 | OSM: Parque Central 20 de Marzo (centro de la ciudad) |
 
 ## Textos
 
