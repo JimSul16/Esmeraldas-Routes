@@ -95,4 +95,19 @@ void main() {
     expect(find.byType(AccesoScreen), findsNothing);
     expect(find.text('¡Bienvenido, Ana!'), findsOneWidget);
   });
+
+  testWidgets('al cambiar de modo se borran los errores del otro', (t) async {
+    await t.pumpWidget(_app(CuentaProvider(ServicioCuentaFalso()),
+        registrar: true));
+    await _abrir(t);
+    await t.ensureVisible(find.text('Crear mi pasaporte'));
+    await t.tap(find.text('Crear mi pasaporte'));
+    await t.pumpAndSettle();
+    expect(find.text('Escribe una contraseña.'), findsOneWidget);
+
+    await t.tap(find.text('Entrar').first);
+    await t.pumpAndSettle();
+    expect(find.text('Escribe una contraseña.'), findsNothing);
+    expect(find.text('Escribe tu correo.'), findsNothing);
+  });
 }

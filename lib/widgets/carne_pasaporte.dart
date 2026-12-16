@@ -99,11 +99,12 @@ class _CarnePasaporteState extends State<CarnePasaporte>
 }
 
 BoxDecoration _fondo(BuildContext context) {
-  final esquema = Theme.of(context).colorScheme;
+  // Colores fijos: en tema oscuro el primario es claro y el texto blanco
+  // perdia contraste.
   return BoxDecoration(
     borderRadius: BorderRadius.circular(TemaApp.radio + 2),
-    gradient: LinearGradient(
-      colors: [ColoresApp.manglar, esquema.primary, ColoresApp.turquesa],
+    gradient: const LinearGradient(
+      colors: [ColoresApp.manglar, Color(0xFF0B7480), Color(0xFF0A8C99)],
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
     ),

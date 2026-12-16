@@ -21,7 +21,9 @@ class AccesoScreen extends StatefulWidget {
 }
 
 class _AccesoScreenState extends State<AccesoScreen> {
-  final _form = GlobalKey<FormState>();
+  // Se renueva al cambiar de modo para no arrastrar errores del otro
+  // formulario.
+  var _form = GlobalKey<FormState>();
   final _nombre = TextEditingController();
   final _correo = TextEditingController();
   final _contrasena = TextEditingController();
@@ -40,7 +42,10 @@ class _AccesoScreenState extends State<AccesoScreen> {
 
   void _cambiarModo(_Modo m) {
     context.read<CuentaProvider>().limpiarError();
-    setState(() => _modo = m);
+    setState(() {
+      _modo = m;
+      _form = GlobalKey<FormState>();
+    });
   }
 
   Future<void> _enviar() async {
