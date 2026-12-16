@@ -44,10 +44,14 @@ class _CampoContrasenaState extends State<CampoContrasena> {
       decoration: InputDecoration(
         labelText: widget.etiqueta,
         prefixIcon: const Icon(Icons.lock_outline),
-        suffixIcon: IconButton(
-          tooltip: _oculta ? 'Mostrar contraseña' : 'Ocultar contraseña',
-          icon: Icon(_oculta ? Icons.visibility : Icons.visibility_off),
-          onPressed: () => setState(() => _oculta = !_oculta),
+        // Fuera del recorrido del foco: "Siguiente" del teclado debe ir al
+        // campo siguiente, no a este boton.
+        suffixIcon: ExcludeFocus(
+          child: IconButton(
+            tooltip: _oculta ? 'Mostrar contraseña' : 'Ocultar contraseña',
+            icon: Icon(_oculta ? Icons.visibility : Icons.visibility_off),
+            onPressed: () => setState(() => _oculta = !_oculta),
+          ),
         ),
       ),
     );
