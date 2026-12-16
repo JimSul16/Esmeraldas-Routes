@@ -13,12 +13,16 @@ class AjustesProvider extends ChangeNotifier {
   bool modoDemo = false;
   String? demoLugarId;
 
+  /// Numero del carne mientras no hay cuenta en la nube.
+  String? numeroPasaporteLocal;
+
   Future<void> cargar() async {
     try {
       onboardingVisto = await _repo.onboardingVisto();
       categoriasFavoritas = (await _repo.categoriasFavoritas()).toSet();
       modoDemo = await _repo.modoDemo();
       demoLugarId = await _repo.demoLugarId();
+      numeroPasaporteLocal = await _repo.numeroPasaporte();
     } catch (e) {
       debugPrint('No se pudieron leer las preferencias: $e');
     }

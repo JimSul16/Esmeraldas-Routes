@@ -8,11 +8,14 @@ import 'package:provider/provider.dart';
 import '../logic/niveles.dart';
 import '../models/visita.dart';
 import '../services/camara_service.dart';
+import '../state/ajustes_provider.dart';
+import '../state/cuenta_provider.dart';
 import '../state/estado_carga.dart';
 import '../state/lugares_provider.dart';
 import '../state/navegacion_provider.dart';
 import '../state/pasaporte_provider.dart';
 import '../widgets/barra_progreso_canton.dart';
+import '../widgets/carne_pasaporte.dart';
 import '../widgets/estado_cargando.dart';
 import '../widgets/estado_error.dart';
 import '../widgets/estado_vacio.dart';
@@ -31,7 +34,9 @@ class PasaporteScreen extends StatelessWidget {
     final Widget cuerpo;
     if (pasaporte.estado == EstadoCarga.error) {
       cuerpo = EstadoError(
-          mensaje: pasaporte.error ?? '', onReintentar: pasaporte.cargar);
+        mensaje: pasaporte.error ?? '',
+        onReintentar: pasaporte.cargar,
+      );
     } else if (pasaporte.estado != EstadoCarga.listo ||
         lugares.estado != EstadoCarga.listo) {
       cuerpo = const EstadoCargando(tarjetas: 2);
@@ -39,7 +44,8 @@ class PasaporteScreen extends StatelessWidget {
       cuerpo = EstadoVacio(
         icono: Icons.menu_book,
         titulo: 'Aún no tienes sellos',
-        mensaje: 'Empieza por la playa más cercana: toma una foto en el '
+        mensaje:
+            'Empieza por la playa más cercana: toma una foto en el '
             'lugar y sella tu primera visita.',
         textoAccion: 'Explorar lugares',
         onAccion: () =>
@@ -69,9 +75,33 @@ class _Contenido extends StatelessWidget {
     final texto = Theme.of(context).textTheme;
     final progreso = progresoPorCanton(lugares.lugares, pasaporte.sellos);
 
+    final usuario = context.watch<CuentaProvider>().usuario;
+    final numeroLocal = context.watch<AjustesProvider>().numeroPasaporteLocal;
+    final numero = usuario?.numeroPasaporte ?? numeroLocal;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       children: [
+        if (numero != null) ...[
+          CarnePasaporte(
+                numero: numero,
+                nombre: usuario?.nombre ?? 'Viajero',
+                nivel: pasaporte.nivel,
+                sellos: pasaporte.totalSellos,
+                totalLugares: lugares.lugares.length,
+                conCuenta: usuario?.numeroPasaporte != null,
+              )
+              .animate()
+              .fadeIn(duration: 400.ms)
+              .slideY(begin: 0.08, end: 0, curve: Curves.easeOutCubic),
+          const SizedBox(height: 6),
+          Text(
+            'Toca el carné para ver tu código QR.',
+            textAlign: TextAlign.center,
+            style: texto.bodySmall,
+          ),
+          const SizedBox(height: 18),
+        ],
         _TarjetaNivel(
           nivel: pasaporte.nivel,
           sellos: pasaporte.totalSellos,
@@ -83,7 +113,10 @@ class _Contenido extends StatelessWidget {
         const SizedBox(height: 8),
         for (final p in progreso)
           BarraProgresoCanton(
-              etiqueta: p.canton, sellos: p.sellos, total: p.total),
+            etiqueta: p.canton,
+            sellos: p.sellos,
+            total: p.total,
+          ),
         const SizedBox(height: 24),
         Text('Sellos', style: texto.titleLarge),
         const SizedBox(height: 12),
@@ -94,7 +127,8 @@ class _Contenido extends StatelessWidget {
           children: [
             for (final (i, l) in lugares.lugares.indexed)
               GestureDetector(
-                onTap: () => abrirDetalle(context, l.id, heroTag: 'sello-${l.id}'),
+                onTap: () =>
+                    abrirDetalle(context, l.id, heroTag: 'sello-${l.id}'),
                 child: SelloWidget(
                   nombre: l.nombre,
                   obtenido: pasaporte.tieneSello(l.id),
@@ -104,8 +138,10 @@ class _Contenido extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 28),
-        Text('Mis fotos (${pasaporte.visitas.length})',
-            style: texto.titleLarge),
+        Text(
+          'Mis fotos (${pasaporte.visitas.length})',
+          style: texto.titleLarge,
+        ),
         const SizedBox(height: 12),
         GridView.builder(
           shrinkWrap: true,
@@ -177,17 +213,44 @@ class _TarjetaNivel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Nivel',
-                        style: texto.labelLarge
-                            ?.copyWith(color: Colors.white70)),
-                    Text(nivel.nombre,
-                        style: texto.headlineSmall
-                            ?.copyWith(color: Colors.white)),
+                    Text(
+                      'Nivel',
+                      style: texto.labelLarge?.copyWith(color: Colors.white70),
+                    ),
+                    // El nombre del nivel cambia con un deslizamiento.
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 400),
+                      transitionBuilder: (hijo, anim) => FadeTransition(
+                        opacity: anim,
+                        child: SlideTransition(
+                          position: Tween(
+                            begin: const Offset(0, 0.5),
+                            end: Offset.zero,
+                          ).animate(anim),
+                          child: hijo,
+                        ),
+                      ),
+                      child: Text(
+                        nivel.nombre,
+                        key: ValueKey(nivel),
+                        style: texto.headlineSmall?.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
-              Text('$sellos/$total',
-                  style: texto.headlineSmall?.copyWith(color: Colors.white)),
+              // Contador que sube desde 0 hasta los sellos actuales.
+              TweenAnimationBuilder<int>(
+                tween: IntTween(begin: 0, end: sellos),
+                duration: Duration(milliseconds: 300 + 90 * sellos),
+                curve: Curves.easeOutCubic,
+                builder: (_, n, _) => Text(
+                  '$n/$total',
+                  style: texto.headlineSmall?.copyWith(color: Colors.white),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 16),
@@ -210,7 +273,7 @@ class _TarjetaNivel extends StatelessWidget {
             faltan == null
                 ? '¡Nivel máximo! Eres embajador de Esmeraldas.'
                 : 'Te ${faltan == 1 ? 'falta 1 sello' : 'faltan $faltan sellos'} '
-                    'para el siguiente nivel.',
+                      'para el siguiente nivel.',
             style: const TextStyle(color: Colors.white),
           ),
         ],
@@ -242,7 +305,8 @@ class _MiniaturaVisita extends StatelessWidget {
                 errorBuilder: (_, _, _) =>
                     const Icon(Icons.broken_image_outlined),
               ),
-              if (visita.modoDemo) const Positioned(top: 4, left: 4, child: _EtiquetaDemo()),
+              if (visita.modoDemo)
+                const Positioned(top: 4, left: 4, child: _EtiquetaDemo()),
             ],
           ),
         ),
@@ -252,8 +316,10 @@ class _MiniaturaVisita extends StatelessWidget {
 
   void _abrir(BuildContext context) {
     final lugar = context.read<LugaresProvider>().porId(visita.lugarId);
-    final fecha =
-        DateFormat('d MMM yyyy, HH:mm', 'es').format(visita.fecha.toLocal());
+    final fecha = DateFormat(
+      'd MMM yyyy, HH:mm',
+      'es',
+    ).format(visita.fecha.toLocal());
     showDialog<void>(
       context: context,
       builder: (dialogo) => Dialog(
@@ -278,15 +344,19 @@ class _MiniaturaVisita extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(lugar?.nombre ?? 'Lugar',
-                            style: Theme.of(context).textTheme.titleMedium),
+                        child: Text(
+                          lugar?.nombre ?? 'Lugar',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
                       ),
                       if (visita.modoDemo) const _EtiquetaDemo(),
                     ],
                   ),
                   Text(fecha),
-                  Text('A ${visita.distanciaM.round()} m del lugar · '
-                      'precisión ${visita.precisionM.round()} m'),
+                  Text(
+                    'A ${visita.distanciaM.round()} m del lugar · '
+                    'precisión ${visita.precisionM.round()} m',
+                  ),
                   if (visita.nota != null) ...[
                     const SizedBox(height: 8),
                     Text('"${visita.nota}"'),
@@ -314,22 +384,28 @@ class _MiniaturaVisita extends StatelessWidget {
   }
 
   Future<void> _confirmarEliminar(
-      BuildContext context, BuildContext dialogo) async {
+    BuildContext context,
+    BuildContext dialogo,
+  ) async {
     final pasaporte = context.read<PasaporteProvider>();
     final camara = context.read<CamaraService>();
     final ok = await showDialog<bool>(
       context: dialogo,
       builder: (c) => AlertDialog(
         title: const Text('¿Eliminar esta visita?'),
-        content: const Text('Se borrará la foto del teléfono. Si es la única '
-            'visita de este lugar, perderás el sello.'),
+        content: const Text(
+          'Se borrará la foto del teléfono. Si es la única '
+          'visita de este lugar, perderás el sello.',
+        ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(c, false),
-              child: const Text('Cancelar')),
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Cancelar'),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(c, true),
-              child: const Text('Eliminar')),
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Eliminar'),
+          ),
         ],
       ),
     );
@@ -352,11 +428,14 @@ class _EtiquetaDemo extends StatelessWidget {
         color: esquema.tertiary,
         borderRadius: BorderRadius.circular(6),
       ),
-      child: Text('Demo',
-          style: TextStyle(
-              color: esquema.onTertiary,
-              fontSize: 10,
-              fontWeight: FontWeight.bold)),
+      child: Text(
+        'Demo',
+        style: TextStyle(
+          color: esquema.onTertiary,
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
     );
   }
 }

@@ -15,6 +15,7 @@ import '../state/lugares_provider.dart';
 import '../state/navegacion_provider.dart';
 import '../state/pasaporte_provider.dart';
 import '../state/ubicacion_provider.dart';
+import '../widgets/confeti.dart';
 import '../widgets/estado_vacio.dart';
 import '../widgets/sello_widget.dart';
 import '../widgets/tarjeta_permiso.dart';
@@ -80,16 +81,18 @@ class _CheckinScreenState extends State<CheckinScreen> {
         return; // Volver sin error.
       case EstadoFoto.permisoDenegado:
       case EstadoFoto.error:
-        mensajero.showSnackBar(SnackBar(
-          content: Text(resultado.mensaje ?? 'No se pudo usar la cámara.'),
-          action: resultado.estado == EstadoFoto.permisoDenegado
-              ? SnackBarAction(
-                  label: 'Abrir ajustes',
-                  onPressed: () =>
-                      context.read<UbicacionProvider>().abrirAjustesApp(),
-                )
-              : null,
-        ));
+        mensajero.showSnackBar(
+          SnackBar(
+            content: Text(resultado.mensaje ?? 'No se pudo usar la cámara.'),
+            action: resultado.estado == EstadoFoto.permisoDenegado
+                ? SnackBarAction(
+                    label: 'Abrir ajustes',
+                    onPressed: () =>
+                        context.read<UbicacionProvider>().abrirAjustesApp(),
+                  )
+                : null,
+          ),
+        );
         return;
       case EstadoFoto.ok:
         if (_fotoPath != null) await camara.borrar(_fotoPath!);
@@ -102,8 +105,9 @@ class _CheckinScreenState extends State<CheckinScreen> {
     final lugar = context.read<LugaresProvider>().porId(widget.lugarId);
     if (lugar == null) return;
     setState(() => _paso = _Paso.verificando);
-    final lectura =
-        await context.read<UbicacionProvider>().actualizar(precisa: true);
+    final lectura = await context.read<UbicacionProvider>().actualizar(
+      precisa: true,
+    );
     if (!mounted) return;
     if (!lectura.disponible) {
       setState(() {
@@ -133,14 +137,14 @@ class _CheckinScreenState extends State<CheckinScreen> {
     final mensajero = ScaffoldMessenger.of(context);
     try {
       final nuevo = await context.read<PasaporteProvider>().registrarVisita(
-            lugar: lugar,
-            fotoPath: _fotoPath!,
-            posicion: _lectura!.coordenada!,
-            precisionM: _lectura!.precisionM!,
-            resultado: _resultado!,
-            modoDemo: _lectura!.demo,
-            nota: _nota.text,
-          );
+        lugar: lugar,
+        fotoPath: _fotoPath!,
+        posicion: _lectura!.coordenada!,
+        precisionM: _lectura!.precisionM!,
+        resultado: _resultado!,
+        modoDemo: _lectura!.demo,
+        nota: _nota.text,
+      );
       if (!mounted) return;
       HapticFeedback.heavyImpact();
       setState(() {
@@ -149,7 +153,8 @@ class _CheckinScreenState extends State<CheckinScreen> {
       });
     } catch (e) {
       mensajero.showSnackBar(
-          const SnackBar(content: Text('No se pudo guardar la visita.')));
+        const SnackBar(content: Text('No se pudo guardar la visita.')),
+      );
     } finally {
       if (mounted) setState(() => _guardando = false);
     }
@@ -163,31 +168,40 @@ class _CheckinScreenState extends State<CheckinScreen> {
       return Scaffold(
         appBar: AppBar(),
         body: const EstadoVacio(
-            icono: Icons.wrong_location, titulo: 'Lugar no encontrado'),
+          icono: Icons.wrong_location,
+          titulo: 'Lugar no encontrado',
+        ),
       );
     }
 
     return Scaffold(
       appBar: AppBar(title: Text('Sellar: ${lugar.nombre}')),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            _VistaFoto(
-              ruta: _fotoPath,
-              cargando: _tomandoFoto,
-              onTomar: _paso == _Paso.guardado ? null : _tomarFoto,
+      body: Stack(
+        children: [
+          SafeArea(
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                _VistaFoto(
+                  ruta: _fotoPath,
+                  cargando: _tomandoFoto,
+                  onTomar: _paso == _Paso.guardado ? null : _tomarFoto,
+                ),
+                const SizedBox(height: 20),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 350),
+                  child: KeyedSubtree(
+                    key: ValueKey(_paso),
+                    child: _contenidoPaso(lugar),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 20),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 350),
-              child: KeyedSubtree(
-                key: ValueKey(_paso),
-                child: _contenidoPaso(lugar),
-              ),
-            ),
-          ],
-        ),
+          ),
+          // Confeti solo cuando la visita gano un sello nuevo.
+          if (_paso == _Paso.guardado && _selloNuevo)
+            const Positioned.fill(child: Confeti()),
+        ],
       ),
     );
   }
@@ -202,9 +216,11 @@ class _CheckinScreenState extends State<CheckinScreen> {
           children: [
             Text('1. Toma una foto en el lugar', style: texto.titleMedium),
             const SizedBox(height: 4),
-            const Text('Luego verificaremos con GPS que estés a menos de '
-                '300 m. La foto y tu ubicación solo se guardan en este '
-                'teléfono.'),
+            const Text(
+              'Luego verificaremos con GPS que estés a menos de '
+              '300 m. La foto y tu ubicación solo se guardan en este '
+              'teléfono.',
+            ),
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: _tomandoFoto ? null : _tomarFoto,
@@ -240,22 +256,28 @@ class _CheckinScreenState extends State<CheckinScreen> {
               children: [
                 Row(
                   children: [
-                    Icon(porPrecision ? Icons.gps_not_fixed : Icons.wrong_location,
-                        color: esquema.onErrorContainer),
+                    Icon(
+                      porPrecision ? Icons.gps_not_fixed : Icons.wrong_location,
+                      color: esquema.onErrorContainer,
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         porPrecision ? 'Señal insuficiente' : 'Aún no llegas',
-                        style: texto.titleMedium
-                            ?.copyWith(color: esquema.onErrorContainer),
+                        style: texto.titleMedium?.copyWith(
+                          color: esquema.onErrorContainer,
+                        ),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
-                Text(r.mensaje,
-                    style: texto.bodyLarge
-                        ?.copyWith(color: esquema.onErrorContainer)),
+                Text(
+                  r.mensaje,
+                  style: texto.bodyLarge?.copyWith(
+                    color: esquema.onErrorContainer,
+                  ),
+                ),
                 if (porPrecision)
                   Text(
                     'Precisión actual: ${_lectura!.precisionM!.round()} m '
@@ -309,8 +331,10 @@ class _CheckinScreenState extends State<CheckinScreen> {
             if (_lectura!.demo)
               const Padding(
                 padding: EdgeInsets.only(top: 6),
-                child: Text('Modo demo: esta visita quedará marcada como '
-                    '"Demo".'),
+                child: Text(
+                  'Modo demo: esta visita quedará marcada como '
+                  '"Demo".',
+                ),
               ),
             const SizedBox(height: 16),
             TextField(
@@ -330,7 +354,8 @@ class _CheckinScreenState extends State<CheckinScreen> {
                   ? const SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2))
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : const Icon(Icons.approval),
               label: const Text('Guardar en mi pasaporte'),
             ),
@@ -366,8 +391,11 @@ class _VistaFoto extends StatelessWidget {
                         : Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.add_a_photo,
-                                  size: 56, color: esquema.onSurfaceVariant),
+                              Icon(
+                                Icons.add_a_photo,
+                                size: 56,
+                                color: esquema.onSurfaceVariant,
+                              ),
                               const SizedBox(height: 8),
                               const Text('Toca para tomar la foto'),
                             ],
@@ -404,23 +432,31 @@ class _Celebracion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pasaporte = context.watch<PasaporteProvider>();
-    final categoria = context.read<LugaresProvider>().categoria(lugar.categoriaId);
+    final categoria = context.read<LugaresProvider>().categoria(
+      lugar.categoriaId,
+    );
     final texto = Theme.of(context).textTheme;
     final nivel = pasaporte.nivel;
-    final subioNivel = selloNuevo &&
+    final subioNivel =
+        selloNuevo &&
         nivel != Nivel.visitante &&
         pasaporte.totalSellos == nivel.minimoSellos;
 
     return Column(
       children: [
         SelloWidget(
-          nombre: lugar.nombre,
-          obtenido: true,
-          categoria: categoria,
-          tamano: 120,
-        )
+              nombre: lugar.nombre,
+              obtenido: true,
+              categoria: categoria,
+              tamano: 120,
+            )
             .animate()
-            .moveY(begin: -220, end: 0, duration: 700.ms, curve: Curves.bounceOut)
+            .moveY(
+              begin: -220,
+              end: 0,
+              duration: 700.ms,
+              curve: Curves.bounceOut,
+            )
             .fadeIn(duration: 200.ms)
             .scaleXY(begin: 1.4, end: 1, duration: 700.ms),
         const SizedBox(height: 16),
@@ -432,8 +468,8 @@ class _Celebracion extends StatelessWidget {
         Text(
           selloNuevo
               ? 'Ya tienes ${pasaporte.totalSellos} '
-                  '${pasaporte.totalSellos == 1 ? 'sello' : 'sellos'}. '
-                  'Nivel: ${nivel.nombre}.'
+                    '${pasaporte.totalSellos == 1 ? 'sello' : 'sellos'}. '
+                    'Nivel: ${nivel.nombre}.'
               : 'Este lugar ya estaba sellado; la foto se agregó a tu galería.',
           textAlign: TextAlign.center,
         ).animate().fadeIn(delay: 700.ms),
@@ -448,7 +484,9 @@ class _Celebracion extends StatelessWidget {
         const SizedBox(height: 20),
         FilledButton.icon(
           onPressed: () {
-            context.read<NavegacionProvider>().irA(NavegacionProvider.pasaporte);
+            context.read<NavegacionProvider>().irA(
+              NavegacionProvider.pasaporte,
+            );
             Navigator.of(context).popUntil((r) => r.isFirst);
           },
           icon: const Icon(Icons.menu_book),

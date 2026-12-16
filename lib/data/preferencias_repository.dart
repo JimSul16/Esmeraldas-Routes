@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:sqflite/sqflite.dart';
 
+import '../logic/carne.dart';
 import 'db_helper.dart';
 
 /// Preferencias del usuario guardadas como clave/valor en SQLite.
@@ -13,6 +14,7 @@ class PreferenciasRepository {
   static const claveCategoriasFavoritas = 'categorias_favoritas';
   static const claveModoDemo = 'modo_demo';
   static const claveDemoLugar = 'demo_lugar_id';
+  static const claveNumeroPasaporte = 'numero_pasaporte';
 
   Future<String?> leer(String clave) async {
     final db = await _dbHelper.db;
@@ -56,4 +58,13 @@ class PreferenciasRepository {
   Future<String?> demoLugarId() => leer(claveDemoLugar);
   Future<void> guardarDemoLugarId(String? id) =>
       id == null ? borrar(claveDemoLugar) : guardar(claveDemoLugar, id);
+
+  /// Numero de pasaporte local; se crea la primera vez y no cambia.
+  Future<String> numeroPasaporte() async {
+    final actual = await leer(claveNumeroPasaporte);
+    if (numeroPasaporteValido(actual)) return actual!;
+    final nuevo = generarNumeroPasaporte();
+    await guardar(claveNumeroPasaporte, nuevo);
+    return nuevo;
+  }
 }
