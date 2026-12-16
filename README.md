@@ -4,9 +4,7 @@ Guía turística offline de la provincia de Esmeraldas (Ecuador) con un **Pasapo
 
 Proyecto del deber "Reto de innovación con Flutter", Desarrollo de Aplicaciones Móviles, ESFOT - EPN, 2026-B.
 
-**Modalidad:** individual. APK: [Releases](https://github.com/JimSul16/Esmeraldas-Routes/releases).
-
-> Pendiente del estudiante: enlace al video.
+**Modalidad:** individual. APK: [Releases](https://github.com/JimSul16/Esmeraldas-Routes/releases). Video: [carpeta en Google Drive](https://drive.google.com/drive/folders/1agjfKh0i6VL7pBq20ZLuagJlDmf87Pdz?usp=drive_link).
 
 ## Problema y propuesta de valor
 
