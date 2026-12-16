@@ -3,8 +3,10 @@
 /// Los valores llegan al compilar con --dart-define, para no guardar
 /// claves en el repositorio:
 ///
-///   flutter run --dart-define=SUPABASE_URL=https://xxxx.supabase.co \
-///               --dart-define=SUPABASE_KEY=<clave publica>
+/// ```
+/// flutter run --dart-define=SUPABASE_URL=https://xxxx.supabase.co
+///             --dart-define=SUPABASE_KEY=CLAVE_PUBLICA
+/// ```
 ///
 /// Solo va la clave publica (publishable/anon). La clave service_role
 /// nunca debe ir en la app.
