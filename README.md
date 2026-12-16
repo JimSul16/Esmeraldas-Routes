@@ -26,6 +26,60 @@ Usuarios: turistas nacionales y extranjeros, estudiantes en salidas de campo.
 | F8 | Mapa OpenStreetMap con marcadores por categoría y estado | Hecho |
 | F9 | Clima con Open-Meteo para ajustar la recomendación de playa | Hecho |
 
+## Capturas
+
+Tomadas en un teléfono TECNO LH7n (Android 14, tema oscuro) con la v1.0.2 el 15/12/2026. Las fotos tomadas con la cámara se difuminaron para no publicar el entorno de quien probó la app.
+
+### Primer uso
+
+| Captura | Qué muestra | Código |
+|---|---|---|
+| <img src="docs/capturas/onboarding_1.jpg" width="200" alt="onboarding_1"> | Introducción en tres pasos con indicador de página. | [onboarding_screen.dart](lib/screens/onboarding_screen.dart) (`OnboardingScreen`) |
+| <img src="docs/capturas/onboarding_3.jpg" width="200" alt="onboarding_3"> | Último paso: pide el permiso de ubicación con una explicación previa; la cámara se pide recién al sellar. | [onboarding_screen.dart](lib/screens/onboarding_screen.dart), [ubicacion_service.dart](lib/services/ubicacion_service.dart) (`solicitarPermiso`) |
+
+### Inicio y descubrimiento
+
+| Captura | Qué muestra | Código |
+|---|---|---|
+| <img src="docs/capturas/inicio_sin_ubicacion.jpg" width="200" alt="inicio_sin_ubicacion"> | Inicio sin permiso de ubicación: la app funciona, sin distancias, y el clima usa el centro de Esmeraldas. | [inicio_screen.dart](lib/screens/inicio_screen.dart) (`InicioScreen`, `_TarjetaClima`), [clima_service.dart](lib/services/clima_service.dart) |
+| <img src="docs/capturas/permiso_ubicacion.jpg" width="200" alt="permiso_ubicacion"> | Estado de permiso denegado: tarjeta explicativa con botón para permitir (prueba 5). | [tarjeta_permiso.dart](lib/widgets/tarjeta_permiso.dart) (`TarjetaPermiso`) |
+| <img src="docs/capturas/inicio.jpg" width="200" alt="inicio"> | Modo demo activo, clima de Open-Meteo con su consejo y carrusel de destacados con distancia. | [inicio_screen.dart](lib/screens/inicio_screen.dart) (`_AvisoDemo`, `_Carrusel`), [clima_reglas.dart](lib/logic/clima_reglas.dart) (`climaPlayaDesde`) |
+| <img src="docs/capturas/recomendaciones.jpg" width="200" alt="recomendaciones"> | "Tu siguiente parada": puntaje por distancia, categoría favorita y clima, con la razón de cada sugerencia. | [recomendador.dart](lib/logic/recomendador.dart) (`recomendar`), [geo_utils.dart](lib/logic/geo_utils.dart) (`distanciaMetros`) |
+| <img src="docs/capturas/busqueda.jpg" width="200" alt="busqueda"> | Búsqueda por nombre, categoría o cantón. | [inicio_screen.dart](lib/screens/inicio_screen.dart) (`BuscadorLugares`) |
+| <img src="docs/capturas/detalle.jpg" width="200" alt="detalle"> | Detalle con imagen (transición Hero), categoría, cantón y distancia. | [detalle_lugar_screen.dart](lib/screens/detalle_lugar_screen.dart) (`DetalleLugarScreen`) |
+| <img src="docs/capturas/detalle_info.jpg" width="200" alt="detalle_info"> | Historia, información práctica, favorito, "Ver en mapa" y "Cómo llegar" (Google Maps). | [detalle_lugar_screen.dart](lib/screens/detalle_lugar_screen.dart) (`comoLlegar`, `_BotonFavorito`), [rutas_externas_service.dart](lib/services/rutas_externas_service.dart) |
+
+### Check-in con foto y GPS
+
+| Captura | Qué muestra | Código |
+|---|---|---|
+| <img src="docs/capturas/checkin_foto.jpg" width="200" alt="checkin_foto"> | Paso 1: tomar la foto en el lugar. | [checkin_screen.dart](lib/screens/checkin_screen.dart) (`_tomarFoto`), [camara_service.dart](lib/services/camara_service.dart) (`tomarFoto`) |
+| <img src="docs/capturas/checkin_aprobado.jpg" width="200" alt="checkin_aprobado"> | Ubicación verificada a menos de 300 m; en modo demo la visita queda marcada como "Demo". La foto aparece difuminada en esta captura. | [verificador_checkin.dart](lib/logic/verificador_checkin.dart) (`verificarCheckin`), [ubicacion_service.dart](lib/services/ubicacion_service.dart) (`obtener`) |
+| <img src="docs/capturas/sello_nuevo.jpg" width="200" alt="sello_nuevo"> | Sello nuevo con animación de caída y rebote, total de sellos y nivel (prueba 2). | [checkin_screen.dart](lib/screens/checkin_screen.dart) (`_Celebracion`), [pasaporte_provider.dart](lib/state/pasaporte_provider.dart) (`registrarVisita`) |
+| <img src="docs/capturas/checkin_rechazo.jpg" width="200" alt="checkin_rechazo"> | Rechazo por distancia con Reintentar, Ver en mapa y Cómo llegar (prueba 4). | [checkin_screen.dart](lib/screens/checkin_screen.dart) (`_verificar`), [verificador_checkin.dart](lib/logic/verificador_checkin.dart) |
+
+### Mapa
+
+| Captura | Qué muestra | Código |
+|---|---|---|
+| <img src="docs/capturas/mapa.jpg" width="200" alt="mapa"> | Mapa de OpenStreetMap con marcadores por categoría, filtros, leyenda y posición del usuario. | [mapa_screen.dart](lib/screens/mapa_screen.dart) (`MapaScreen`, `_Marcador`, `_Leyenda`) |
+| <img src="docs/capturas/mapa_ficha.jpg" width="200" alt="mapa_ficha"> | Ficha del lugar al tocar un marcador. | [mapa_screen.dart](lib/screens/mapa_screen.dart) (`_mostrarLugar`) |
+| <img src="docs/capturas/mapa_enfocado.jpg" width="200" alt="mapa_enfocado"> | Abierto desde "Ver en mapa": el mapa nace centrado en el lugar. | [mapa_screen.dart](lib/screens/mapa_screen.dart) (`initState`, `_enfocarPendiente`), [navegacion_provider.dart](lib/state/navegacion_provider.dart) |
+
+### Pasaporte
+
+| Captura | Qué muestra | Código |
+|---|---|---|
+| <img src="docs/capturas/pasaporte.jpg" width="200" alt="pasaporte"> | Nivel, sellos obtenidos y progreso por cantón con barras animadas. | [pasaporte_screen.dart](lib/screens/pasaporte_screen.dart) (`_TarjetaNivel`), [niveles.dart](lib/logic/niveles.dart) (`nivelPorSellos`, `progresoPorCanton`) |
+| <img src="docs/capturas/pasaporte_sellos.jpg" width="200" alt="pasaporte_sellos"> | Colección de sellos: obtenidos en color, pendientes con candado. | [sello_widget.dart](lib/widgets/sello_widget.dart) (`SelloWidget`) |
+| <img src="docs/capturas/pasaporte_galeria.jpg" width="200" alt="pasaporte_galeria"> | Galería de fotos de las visitas con la etiqueta "Demo" (fotos difuminadas en la captura). | [pasaporte_screen.dart](lib/screens/pasaporte_screen.dart) (`_MiniaturaVisita`), [visita_repository.dart](lib/data/visita_repository.dart) |
+
+### Ajustes
+
+| Captura | Qué muestra | Código |
+|---|---|---|
+| <img src="docs/capturas/ajustes.jpg" width="200" alt="ajustes"> | Categorías favoritas para el recomendador y modo demo para presentar lejos de Esmeraldas. | [ajustes_screen.dart](lib/screens/ajustes_screen.dart), [ajustes_provider.dart](lib/state/ajustes_provider.dart), [ubicacion_provider.dart](lib/state/ubicacion_provider.dart) (`configurarDemo`) |
+
 ## Capacidades del dispositivo y APIs
 
 - **GPS** (`geolocator`): distancia a cada lugar y verificación del check-in.
@@ -66,7 +120,7 @@ Las fotos, visitas y ubicaciones se guardan solo en el dispositivo. Para el clim
 
 ## Instalación
 
-Descarga `esmeraldas-explorer-v1.0.0.apk` desde [Releases](https://github.com/JimSul16/Esmeraldas-Routes/releases) e instálala en Android (permite "instalar apps de origen desconocido" si el teléfono lo pide).
+Descarga el APK de la versión más reciente desde [Releases](https://github.com/JimSul16/Esmeraldas-Routes/releases) e instálala en Android (permite "instalar apps de origen desconocido" si el teléfono lo pide).
 
 ## Cómo ejecutar
 
