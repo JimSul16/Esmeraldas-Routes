@@ -4,7 +4,7 @@ Guía turística offline de la provincia de Esmeraldas (Ecuador) con un **Pasapo
 
 Proyecto del deber "Reto de innovación con Flutter", Desarrollo de Aplicaciones Móviles, ESFOT - EPN, 2026-B.
 
-> Pendiente del estudiante: modalidad (individual o pareja), enlace al video y a la APK en GitHub Releases.
+> Pendiente del estudiante: modalidad (individual o pareja) y enlace al video. APK: [Releases](https://github.com/JimSul16/Esmeraldas-Routes/releases).
 
 ## Problema y propuesta de valor
 
@@ -88,15 +88,15 @@ Para presentar la app lejos de Esmeraldas: Ajustes > Modo demo, y elegir un luga
 
 Tests unitarios (`flutter test`): haversine, verificador (aprobado, muy lejos, precisión insuficiente, límite de 300 m), niveles (límites 2/3 y 7/8), recomendador (excluye sellados, prioriza favoritas, sin ubicación, clima), validación del JSON, repositorios con SQLite en memoria y versionado del seed.
 
-Pruebas funcionales (emulador Android API 37, 15/12/2026; falta repetirlas en dispositivo físico):
+Pruebas funcionales (emulador Android API 37 y teléfono TECNO LH7n con Android 14, 15/12/2026):
 
 | # | Tipo | Entrada | Esperado | Resultado |
 |---|---|---|---|---|
 | 1 | Normal | Abrir lugar desde Inicio | Detalle con imagen, historia y distancia | OK en emulador |
 | 2 | Normal | Check-in a menos de 300 m (modo demo) | Sello guardado, foto en galería, nivel actualizado | OK en emulador (Playa Las Palmas, 50 m) |
 | 3 | Normal | Después de sellar un lugar | "Tu siguiente parada" cambia y excluye el sellado | OK en emulador |
-| 4 | Error | Check-in a más de 300 m (real, desde Quito) | Rechazo con distancia en km | Rechazo verificado en emulador a 3,3 km; pendiente con GPS real desde Quito |
-| 5 | Error | Permiso de ubicación denegado | Tarjeta explicativa y botón a ajustes, sin crash | Estado "Ubicación apagada" verificado en emulador; pendiente denegar permiso en teléfono |
+| 4 | Error | Check-in a más de 300 m (real, desde Quito) | Rechazo con distancia en km | OK en teléfono con GPS real: "Estás a 186 km del lugar" (Playa Las Palmas), con Reintentar, Ver en mapa y Cómo llegar |
+| 5 | Error | Permiso de ubicación denegado | Tarjeta explicativa y botón a ajustes, sin crash | OK en teléfono: al tocar "No permitir" la app sigue sin crash, muestra el aviso en el onboarding y la tarjeta "Necesitamos tu ubicación" en Inicio |
 
 ## Decisiones técnicas
 
@@ -119,7 +119,7 @@ Pruebas funcionales (emulador Android API 37, 15/12/2026; falta repetirlas en di
 | Estructurar la app según el documento de contexto (Claude Code) | Arquitectura por capas, providers y reglas en Dart puro | Aceptada | `flutter analyze` sin problemas y tests en verde |
 | Agregar google_fonts | La última versión (9.0) no compilaba con Flutter 3.47 por usar `material_ui` | Modificada: se fijó la 8.2.1 | Análisis estático limpio |
 | Datos de lugares (coordenadas, hoteles) | La IA no tiene datos verificados de hoteles ni coordenadas exactas; sus coordenadas aproximadas quedaron desplazadas en el mapa | Descartada para hoteles; coordenadas reemplazadas por datos de OpenStreetMap (Nominatim) | Revisión visual en el mapa de la app; pendiente confirmar en Google Maps |
-| Imágenes de lugares (Antigravity) | 14 ilustraciones editoriales 3:2 (1200x800 px, <200 KB); son ilustraciones referenciales, no fotografías reales de los sitios | Aceptada como ilustraciones referenciales con crédito explícito en `lugares.json` (v2) | Rutas, dimensiones, peso (<200 KB) y `flutter test` en verde; pendiente validación visual en dispositivo (Inicio, Detalle y Mapa) |
+| Imágenes de lugares (Antigravity) | 14 ilustraciones editoriales 3:2 (1200x800 px, <200 KB); son ilustraciones referenciales, no fotografías reales de los sitios | Aceptada como ilustraciones referenciales con crédito explícito en `lugares.json` (v2) | Rutas, dimensiones, peso (<200 KB) y `flutter test` en verde; revisadas en emulador y teléfono (Inicio, Detalle y Mapa) |
 
 ## Créditos
 

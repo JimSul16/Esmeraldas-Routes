@@ -226,6 +226,11 @@ class _CheckinScreenState extends State<CheckinScreen> {
       case _Paso.rechazado:
         final r = _resultado!;
         final porPrecision = r.estado == EstadoCheckin.precisionInsuficiente;
+        // Sobre errorContainer el color primario contrasta mal (tema oscuro).
+        final estiloBorde = OutlinedButton.styleFrom(
+          foregroundColor: esquema.onErrorContainer,
+          side: BorderSide(color: esquema.onErrorContainer),
+        );
         return Card(
           color: esquema.errorContainer,
           child: Padding(
@@ -268,6 +273,7 @@ class _CheckinScreenState extends State<CheckinScreen> {
                       label: const Text('Reintentar'),
                     ),
                     OutlinedButton.icon(
+                      style: estiloBorde,
                       onPressed: () {
                         context.read<NavegacionProvider>().verEnMapa(lugar.id);
                         Navigator.of(context).popUntil((r) => r.isFirst);
@@ -276,6 +282,7 @@ class _CheckinScreenState extends State<CheckinScreen> {
                       label: const Text('Ver en mapa'),
                     ),
                     OutlinedButton.icon(
+                      style: estiloBorde,
                       onPressed: () => comoLlegar(context, lugar),
                       icon: const Icon(Icons.directions),
                       label: const Text('Cómo llegar'),
