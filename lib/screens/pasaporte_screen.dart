@@ -14,6 +14,7 @@ import '../state/estado_carga.dart';
 import '../state/lugares_provider.dart';
 import '../state/navegacion_provider.dart';
 import '../state/pasaporte_provider.dart';
+import '../theme.dart';
 import '../widgets/barra_progreso_canton.dart';
 import '../widgets/carne_pasaporte.dart';
 import '../widgets/estado_cargando.dart';
@@ -181,7 +182,6 @@ class _TarjetaNivel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final esquema = Theme.of(context).colorScheme;
     final texto = Theme.of(context).textTheme;
     final icono = switch (nivel) {
       Nivel.visitante => Icons.hiking,
@@ -192,8 +192,10 @@ class _TarjetaNivel extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(
-          colors: [esquema.primary, esquema.secondary],
+        // Colores fijos de la marca: en tema oscuro el primario es claro y
+        // el texto blanco perdia contraste.
+        gradient: const LinearGradient(
+          colors: [Color(0xFF0B7480), ColoresApp.manglar],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

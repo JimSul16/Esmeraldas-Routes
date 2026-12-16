@@ -30,9 +30,30 @@ class _MapaScreenState extends State<MapaScreen> {
   static const _centroProvincia = LatLng(0.85, -79.55);
   static const _agenteUsuario = 'ec.edu.epn.esfot.esmeraldas_explorer';
 
+  static const _zoomLugar = 14.0;
+
   final _mapa = MapController();
   bool _listo = false;
   String? _filtro;
+
+  /// Camara inicial. Si se llega desde "Ver en mapa", el mapa nace ya
+  /// centrado en el lugar: mover la camara justo al crearse el mapa dejaba
+  /// la capa de mosaicos sin cargar.
+  late LatLng _centroInicial = _centroProvincia;
+  late double _zoomInicial = 8.5;
+  String? _lugarInicial;
+
+  @override
+  void initState() {
+    super.initState();
+    final id = context.read<NavegacionProvider>().lugarEnfocado;
+    final lugar = context.read<LugaresProvider>().porId(id);
+    if (lugar != null) {
+      _lugarInicial = lugar.id;
+      _centroInicial = LatLng(lugar.lat, lugar.lng);
+      _zoomInicial = _zoomLugar;
+    }
+  }
 
   void _alEstarListo() {
     _listo = true;
@@ -45,7 +66,12 @@ class _MapaScreenState extends State<MapaScreen> {
     final id = nav.tomarLugarEnfocado();
     final lugar = context.read<LugaresProvider>().porId(id);
     if (lugar == null) return;
-    _mapa.move(LatLng(lugar.lat, lugar.lng), 14);
+    // El lugar inicial ya esta centrado; solo se mueve si el mapa ya
+    // estaba abierto.
+    if (lugar.id != _lugarInicial) {
+      _mapa.move(LatLng(lugar.lat, lugar.lng), _zoomLugar);
+    }
+    _lugarInicial = null;
     WidgetsBinding.instance
         .addPostFrameCallback((_) => _mostrarLugar(lugar));
   }
@@ -97,8 +123,8 @@ class _MapaScreenState extends State<MapaScreen> {
           FlutterMap(
             mapController: _mapa,
             options: MapOptions(
-              initialCenter: _centroProvincia,
-              initialZoom: 8.5,
+              initialCenter: _centroInicial,
+              initialZoom: _zoomInicial,
               minZoom: 6,
               maxZoom: 18,
               onMapReady: _alEstarListo,
