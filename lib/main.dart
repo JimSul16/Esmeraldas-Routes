@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app_router.dart';
+import 'config/nube_config.dart';
 import 'data/db_helper.dart';
 import 'data/lugar_repository.dart';
 import 'data/preferencias_repository.dart';
@@ -11,10 +13,12 @@ import 'data/seed_loader.dart';
 import 'data/visita_repository.dart';
 import 'services/camara_service.dart';
 import 'services/clima_service.dart';
+import 'services/cuenta_service.dart';
 import 'services/rutas_externas_service.dart';
 import 'services/ubicacion_service.dart';
 import 'state/ajustes_provider.dart';
 import 'state/clima_provider.dart';
+import 'state/cuenta_provider.dart';
 import 'state/lugares_provider.dart';
 import 'state/navegacion_provider.dart';
 import 'state/pasaporte_provider.dart';
@@ -26,11 +30,26 @@ Future<void> main() async {
   await initializeDateFormatting('es');
   final db = DbHelper();
 
+  // La nube es opcional: sin --dart-define la app funciona como la v1.0.
+  ServicioCuenta? servicioCuenta;
+  if (NubeConfig.configurada) {
+    try {
+      await Supabase.initialize(
+        url: NubeConfig.url,
+        publishableKey: NubeConfig.clavePublica,
+      );
+      servicioCuenta = SupabaseCuentaService(Supabase.instance.client);
+    } catch (e) {
+      debugPrint('Supabase no disponible: $e');
+    }
+  }
+
   runApp(
     MultiProvider(
       providers: [
         Provider(create: (_) => CamaraService()),
         Provider(create: (_) => RutasExternasService()),
+        ChangeNotifierProvider(create: (_) => CuentaProvider(servicioCuenta)),
         ChangeNotifierProvider(create: (_) => NavegacionProvider()),
         ChangeNotifierProvider(
           create: (_) =>

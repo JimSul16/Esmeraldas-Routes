@@ -4,9 +4,10 @@ import 'package:provider/provider.dart';
 import '../state/ajustes_provider.dart';
 import '../state/lugares_provider.dart';
 import '../widgets/chip_categoria.dart';
+import '../widgets/seccion_cuenta.dart';
 import 'onboarding_screen.dart';
 
-/// Ajustes: categorias favoritas, modo demo, creditos y acerca de.
+/// Ajustes: cuenta, categorias favoritas, modo demo, creditos y acerca de.
 class AjustesScreen extends StatelessWidget {
   const AjustesScreen({super.key});
 
@@ -23,6 +24,9 @@ class AjustesScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
+          _Titulo('Cuenta'),
+          const SeccionCuenta(),
+          const Divider(height: 32),
           _Titulo('Categorías favoritas'),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
