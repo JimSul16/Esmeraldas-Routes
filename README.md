@@ -4,7 +4,9 @@ Guía turística offline de la provincia de Esmeraldas (Ecuador) con un **Pasapo
 
 Proyecto del deber "Reto de innovación con Flutter", Desarrollo de Aplicaciones Móviles, ESFOT - EPN, 2026-B.
 
-> Pendiente del estudiante: modalidad (individual o pareja) y enlace al video. APK: [Releases](https://github.com/JimSul16/Esmeraldas-Routes/releases).
+**Modalidad:** individual. APK: [Releases](https://github.com/JimSul16/Esmeraldas-Routes/releases).
+
+> Pendiente del estudiante: enlace al video.
 
 ## Problema y propuesta de valor
 
@@ -169,7 +171,7 @@ Pruebas funcionales (emulador Android API 37 y teléfono TECNO LH7n con Android 
 
 ## Decisiones técnicas
 
-1. **Cambio de idea: de GeoReport a Esmeraldas Explorer.** Pendiente del estudiante: motivo y alternativas consideradas.
+1. **Cambio de idea: de GeoReport a Esmeraldas Explorer.** Se cambió por los tiempos de programación disponibles y por la elección del stack para implementarla.
 2. **sqflite en lugar de shared_preferences o Hive**: lugares, visitas y favoritos se relacionan entre sí (claves foráneas, consultas ordenadas), y eso pide una base relacional.
 3. **provider en lugar de setState o Riverpod/Bloc**: alcanza para compartir estado entre pantallas y es fácil de explicar en la defensa.
 4. **Datos offline en JSON en lugar de una API de lugares**: no existe una API pública confiable de turismo de Esmeraldas, y en las playas suele faltar señal. El JSON tiene un campo `version` para actualizar el contenido sin borrar las visitas.
