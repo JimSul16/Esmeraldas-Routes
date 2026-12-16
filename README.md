@@ -80,6 +80,21 @@ Tomadas en un teléfono TECNO LH7n (Android 14, tema oscuro) con la v1.0.2 el 15
 |---|---|---|
 | <img src="docs/capturas/ajustes.jpg" width="200" alt="ajustes"> | Categorías favoritas para el recomendador y modo demo para presentar lejos de Esmeraldas. | [ajustes_screen.dart](lib/screens/ajustes_screen.dart), [ajustes_provider.dart](lib/state/ajustes_provider.dart), [ubicacion_provider.dart](lib/state/ubicacion_provider.dart) (`configurarDemo`) |
 
+### Novedades de la v1.1 (en desarrollo)
+
+Capturas de la rama `feat/v1.1-supabase` (v1.1.0) en el mismo teléfono. La configuración de Supabase está en [docs/supabase/CONFIGURAR.md](docs/supabase/CONFIGURAR.md).
+
+| Captura | Qué muestra | Código |
+|---|---|---|
+| <img src="docs/capturas/v11_pasaporte.jpg" width="200" alt="v11_pasaporte"> | Carné del pasaporte digital: titular, número `ESM-XXXXXX`, nivel y sellos. El contador de sellos sube animado. | [carne_pasaporte.dart](lib/widgets/carne_pasaporte.dart) (`CarnePasaporte`), [carne.dart](lib/logic/carne.dart) (`generarNumeroPasaporte`), [preferencias_repository.dart](lib/data/preferencias_repository.dart) (`numeroPasaporte`) |
+| <img src="docs/capturas/v11_carne_qr.jpg" width="200" alt="v11_carne_qr"> | Al tocarlo, el carné gira en 3D y muestra un QR solo con datos públicos (sin correo, fotos ni ubicaciones). | [carne_pasaporte.dart](lib/widgets/carne_pasaporte.dart) (`_Reverso`), [carne.dart](lib/logic/carne.dart) (`textoQrCarne`) |
+| <img src="docs/capturas/v11_confeti.jpg" width="200" alt="v11_confeti"> | Confeti al ganar un sello nuevo; no aparece si el teléfono pide reducir animaciones (foto difuminada). | [confeti.dart](lib/widgets/confeti.dart) (`Confeti`), [checkin_screen.dart](lib/screens/checkin_screen.dart) |
+| <img src="docs/capturas/v11_ajustes_cuenta.jpg" width="200" alt="v11_ajustes_cuenta"> | Sección Cuenta en Ajustes. La cuenta es opcional: sin Supabase configurado la app funciona solo en el teléfono. | [seccion_cuenta.dart](lib/widgets/seccion_cuenta.dart) (`SeccionCuenta`), [cuenta_provider.dart](lib/state/cuenta_provider.dart) |
+| <img src="docs/capturas/v11_crear_cuenta.jpg" width="200" alt="v11_crear_cuenta"> | Registro con nombre, correo y contraseña; el nombre aparece en el carné. | [acceso_screen.dart](lib/screens/cuenta/acceso_screen.dart) (`AccesoScreen`), [cuenta_service.dart](lib/services/cuenta_service.dart) (`registrar`) |
+| <img src="docs/capturas/v11_validacion.jpg" width="200" alt="v11_validacion"> | Validación de campos en español antes de llamar al servidor. | [validaciones_cuenta.dart](lib/logic/validaciones_cuenta.dart) (`validarCorreo`, `validarContrasena`) |
+| <img src="docs/capturas/v11_entrar.jpg" width="200" alt="v11_entrar"> | Inicio de sesión con enlace para recuperar la contraseña. | [acceso_screen.dart](lib/screens/cuenta/acceso_screen.dart), [cuenta_service.dart](lib/services/cuenta_service.dart) (`iniciarSesion`) |
+| <img src="docs/capturas/v11_recuperar.jpg" width="200" alt="v11_recuperar"> | Recuperar la contraseña con un código enviado al correo (sin enlaces profundos). | [recuperar_screen.dart](lib/screens/cuenta/recuperar_screen.dart) (`RecuperarScreen`), [cuenta_service.dart](lib/services/cuenta_service.dart) (`restablecerContrasena`) |
+
 ## Capacidades del dispositivo y APIs
 
 - **GPS** (`geolocator`): distancia a cada lugar y verificación del check-in.
